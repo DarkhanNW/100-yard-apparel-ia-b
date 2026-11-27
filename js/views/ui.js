@@ -11,3 +11,12 @@ function StockBadge({ status }) {
   if (status === 'low-stock') return <span className="badge badge-low">Low stock</span>;
   return null;
 }
+
+function SiteNav({ current }) {
+  return (
+    <nav className="site-nav" aria-label="Main">
+      <a className="site-nav-brand" href="#/" aria-current={current === 'home' ? 'page' : undefined}>100-Yard Apparel</a>
+      <a className="site-nav-link" href="#/browse" aria-current={current === 'browse' ? 'page' : undefined}>Browse</a>
+    </nav>
+  );
+}
