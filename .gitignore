@@ -1,0 +1,7 @@
+# Local Supabase config (publishable key lives here)
+config.js
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
