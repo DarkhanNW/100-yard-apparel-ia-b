@@ -4,8 +4,6 @@ import { fetchProducts } from '../models/CatalogModel.js';
 
 const { useState, useEffect } = React; // React comes from the CDN script tag
 
-// ─── Computed field (YOURS TO WRITE) ──────────────────────────────────────────
-// getStockStatus(stock) → 'sold-out' | 'low-stock' | 'in-stock'
 export const LOW_STOCK_THRESHOLD = 3;
 
 export function getStockStatus(stock) {
@@ -19,7 +17,6 @@ export function getStockStatus(stock) {
     return 'low-stock';
   }
 }
-// ──────────────────────────────────────────────────────────────────────────────
 
 export function useCatalogViewModel() {
   const [searchText, setSearchText] = useState('');   // what's typed in the box
