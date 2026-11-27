@@ -1,5 +1,5 @@
-// WIRING (not a layer). The JSX Views run through in-browser Babel as classic
-// scripts, so they can't `import`. This module hands them the ViewModel hooks.
+// Wiring, not a layer: exposes the ViewModel hooks to the classic text/babel View scripts.
 import { useCatalogViewModel } from './viewmodels/CatalogViewModel.js';
+import { useProductDetailViewModel } from './viewmodels/ProductDetailViewModel.js';
 
-window.ViewModels = { useCatalogViewModel };
+window.ViewModels = { useCatalogViewModel, useProductDetailViewModel };

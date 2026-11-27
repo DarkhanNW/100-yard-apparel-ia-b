@@ -63,13 +63,15 @@ function CatalogBody({ vm }) {
     <ul className="grid">
       {vm.products.map((p) => (
         <li key={p.id} className="card">
-          <img src={p.image_url} alt={p.name} width="400" height="400" loading="lazy" />
-          <div className="card-body">
-            <p className="card-category">{p.category}</p>
-            <h2 className="card-title">{p.name}</h2>
-            <p className="card-price">{formatPeso(p.price)}</p>
-            <StockBadge status={p.stockStatus} />
-          </div>
+          <a className="card-link" href={`#/product/${p.id}`}>
+            <img src={p.image_url} alt={p.name} width="400" height="400" loading="lazy" />
+            <div className="card-body">
+              <p className="card-category">{p.category}</p>
+              <h2 className="card-title">{p.name}</h2>
+              <p className="card-price">{formatPeso(p.price)}</p>
+              <StockBadge status={p.stockStatus} />
+            </div>
+          </a>
         </li>
       ))}
     </ul>
