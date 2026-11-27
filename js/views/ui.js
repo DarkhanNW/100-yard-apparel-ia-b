@@ -1,4 +1,4 @@
-// VIEW helpers shared by every screen. Presentation only: no fetch, no state, no rules.
+// VIEW helpers shared by every screen. Presentation only.
 
 function formatPeso(value) {
   return new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' })

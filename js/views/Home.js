@@ -1,5 +1,5 @@
 // View layer (classic text/babel script; globals shared with the other Views).
-// Draws one state of the Home screen. No fetch, no state, no rules.
+// VIEW: draws one state of the Home screen. Network calls, state and rules live in the Model and ViewModel.
 
 function Home() {
   const vm = window.ViewModels.useHomeViewModel();

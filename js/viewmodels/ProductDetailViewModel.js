@@ -1,5 +1,5 @@
 // ViewModel layer: state, derived values and actions for the Detail screen.
-// Consumed as a hook. Never touches document/DOM and never calls fetch directly.
+// Consumed as a hook. No DOM access and no direct network calls (the Model does that).
 import { fetchProductById } from '../models/ProductDetailModel.js';
 import { getStockStatus } from './CatalogViewModel.js'; // the one computed-field function
 

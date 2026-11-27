@@ -1,5 +1,5 @@
 // View layer: draws one state of the Detail screen.
-// No fetch, no state, no business rules. Reads everything from the ViewModel hook.
+// VIEW: draws one state of the Detail screen. Reads everything from the ViewModel hook.
 
 const DETAIL_AVAILABILITY_TEXT = {
   'in-stock': 'In stock and ready to ship.',

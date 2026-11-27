@@ -1,5 +1,5 @@
 // VIEW — the List screen. Draws whichever state the ViewModel reports.
-// No fetch, no useState, no business rules.
+// View: draws one state. Network calls, state and rules live in the Model and ViewModel.
 
 function Catalog() {
   const vm = window.ViewModels.useCatalogViewModel();
