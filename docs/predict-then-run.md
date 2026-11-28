@@ -25,7 +25,7 @@ export function getStockStatus(stock) {
 
 ## Predictions (written before running)
 
-Written on: 28 Nov 2026 08:40 (committed before I ran anything; see commit "<commit message>")
+Written on: 28 Nov 2026 08:40 (committed before I ran anything; see commit "predict-then-run: predictions before running")
 
 | # | Input | Predicted output | My reasoning |
 |---|-------|------------------|--------------|
@@ -39,21 +39,21 @@ Served the app with a local HTTP server, opened it in the browser, then ran this
 
 ```js
 const { getStockStatus } = await import('./js/viewmodels/CatalogViewModel.js');
-[0, , 124141425, "0"].map(v => ({ input: v, type: typeof v, output: getStockStatus(v) }));
+[0, 124141425, "0"].map(v => ({ input: v, type: typeof v, output: getStockStatus(v) }));
 ```
 
 ## Results
 
 | # | Input | Predicted | Actual | Match? |
 |---|-------|-----------|--------|--------|
-| 1 | `…` | `'…'` | `'…'` | ✅ / ❌ |
-| 2 | `…` | `'…'` | `'…'` | ✅ / ❌ |
-| 3 | `…` | `'…'` | `'…'` | ✅ / ❌ |
+| 1 | 0 | 'sold-out' | 'sold-out' | ✅ |
+| 2 | 124141425 | 'in-stock' | 'in-stock' | ✅ |
+| 3 | '0' | 'low-stock' | 'sold-out' | ❌ |
 
 ## Explaining the mismatches
 
-<!-- For each ❌: what actually happened, which line of the function caused it, and why. If there were no mismatches, say so and explain which line produced each result. -->
+#3: stock == null: '0' == null evaluates to false because it is neither null nor undefined. It is at stock > LOW_STOCK_THRESHOLD where js temporarily converts a string to a number. Apparently js makes the conversion whenever >, <, >= or <= is used and one side is a number while the other is not. Therefore, '0' > 3 becomes 0 > 3, which still evaluates as false. In the next line, stock <= 0 is checked as 0 <= 0, since the variable stock is temporarily converted again. The comparison evaluates to true, so the function returns sold-out.
 
 ## What I'd change (optional, one line)
 
-<!-- e.g. whether the function should guard against this input, and whether it can happen given the schema's `stock integer ≥ 0` check. -->
+The variable stock can't arrive as a string, since Supabase returns integers as JSON numbers; the function doesn't need a guard for strings.
