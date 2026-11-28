@@ -47,4 +47,4 @@ create policy "anyone may read products"
 
 grant select on products to anon;
 
--- orders / order_items: no policy, no grant -> anon reads return [].
+-- orders / order_items: no policy, no grant -> anon reads fail with 42501 permission denied.
